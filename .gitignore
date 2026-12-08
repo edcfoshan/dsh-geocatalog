@@ -2,9 +2,13 @@
 node_modules/
 pnpm-lock.yaml
 
-# 插件包的生成物（由 npm run sync:plugin 从 src/ 与 public/vendor 同步）
+# 插件包的生成物（client.js 随仓库提交，因为它是 DSH 实际加载的入口；
+# src/ 与 vendor/ 由 npm run sync:plugin 从仓库根同步）
 plugin/src/
 plugin/vendor/
+
+# 数据目录的项目文件与版本状态
+projects/
 
 # 治理产物（可随时重新生成）
 data/_governed/

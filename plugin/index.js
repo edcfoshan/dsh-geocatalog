@@ -108,12 +108,67 @@ export function apply(ctx, config = {}) {
           basePath,
           reproject,
           connections: Array.isArray(config.postgis) ? config.postgis : [],
+          onHandoff: handoffToAgent,
         });
         return app;
       })();
     }
     return ready;
   };
+
+  /* ---- 把图层上下文交给当前会话的 Agent ---- */
+
+  /** 取一个可用的活跃 Agent：优先 agents.list() 的最后一个 */
+  function pickAgent() {
+    try {
+      const svc = ctx.get('agents');
+      if (svc && typeof svc.list === 'function') {
+        const list = svc.list();
+        if (list && list.length) return list[list.length - 1];
+      }
+    } catch {
+      /* 忽略 */
+    }
+    return null;
+  }
+
+  function buildHandoffText({ layers, intent }) {
+    const lines = layers.map((l, i) => {
+      const bits = [`${i + 1}. **${l.name}**`, `数据源 \`${l.sourceId}\``];
+      if (l.layerName) bits.push(`图层 \`${l.layerName}\``);
+      if (l.filter) bits.push(`子集表达式 \`${l.filter}\``);
+      if (l.score != null) bits.push(`当前评分 ${l.score}`);
+      if (l.featureCount != null) bits.push(`${l.featureCount} 要素`);
+      return bits.join(' · ');
+    });
+    return [
+      '【来自 GeoCatalog 面板】',
+      '请对下列图层执行数据治理（先用 geocatalog_list 确认，再逐个 geocatalog_govern 执行 audit 或 fix）：',
+      '',
+      ...lines,
+      '',
+      intent === 'report' ? '完成后把治理报告路径告诉我。' : '完成后汇报每个图层的评分变化与剩余问题。',
+    ].join('\n');
+  }
+
+  async function handoffToAgent({ layers, intent }) {
+    const agent = pickAgent();
+    if (!agent) throw new Error('当前没有活跃会话');
+    const text = buildHandoffText({ layers, intent });
+
+    if (typeof agent.inject === 'function') {
+      agent.inject({ role: 'user', content: [{ type: 'text', text }] });
+      if (typeof agent.followup === 'function') {
+        try {
+          agent.followup();
+        } catch {
+          /* 已排队即可 */
+        }
+      }
+      return { message: `已把 ${layers.length} 个图层交给 DeepSeek`, text };
+    }
+    throw new Error('当前 Agent 不支持注入上下文');
+  }
 
   /* ---- 1. HTTP 路由 ---- */
 

@@ -16,6 +16,7 @@ const FILES = [
   'handler.mjs',
   'sources.mjs',
   'browser.mjs',
+  'versioning.mjs',
   'rules.mjs',
   'geo.mjs',
   'crs.mjs',

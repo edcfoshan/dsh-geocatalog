@@ -114,6 +114,32 @@ globalThis.window = {
   devicePixelRatio: 1,
   addEventListener: () => {},
   removeEventListener: () => {},
+  L: null,
+  innerWidth: 1440,
+  innerHeight: 900,
+};
+
+/* 浏览器环境桩：构建产物在卸载时会碰 document */
+const stubEl = {
+  style: {},
+  dataset: {},
+  remove: () => {},
+  appendChild: () => {},
+  setAttribute: () => {},
+  addEventListener: () => {},
+  removeEventListener: () => {},
+  querySelectorAll: () => [],
+  getBoundingClientRect: () => ({ top: 0, left: 0, width: 0, height: 0 }),
+};
+globalThis.document = {
+  head: stubEl,
+  body: stubEl,
+  createElement: () => ({ ...stubEl, style: {}, dataset: {} }),
+  querySelectorAll: () => [],
+  querySelector: () => null,
+  getElementById: () => null,
+  addEventListener: () => {},
+  removeEventListener: () => {},
 };
 
 // 用 Function 构造器在隔离作用域里执行，注入 require

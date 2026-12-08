@@ -337,6 +337,165 @@ export function createApp(options) {
       });
     }
 
+    /* ---- 项目文件 ---- */
+    if (p === '/api/project/list') {
+      const dir = path.join(dataDir, '..', 'projects');
+      const items = [];
+      try {
+        for (const name of fs.readdirSync(dir)) {
+          if (!name.endsWith('.geocat.json')) continue;
+          const full = path.join(dir, name);
+          const st = fs.statSync(full);
+          items.push({ name: name.replace(/\.geocat\.json$/, ''), file: name, size: st.size, mtime: st.mtimeMs });
+        }
+      } catch {
+        /* 目录不存在 */
+      }
+      items.sort((a, b) => b.mtime - a.mtime);
+      return sendJSON(res, 200, { dir, projects: items });
+    }
+
+    if (p === '/api/project/load') {
+      const name = String(q.get('name') || '');
+      const file = path.join(dataDir, '..', 'projects', `${sanitizeName(name)}.geocat.json`);
+      if (!fs.existsSync(file)) return sendJSON(res, 404, { error: `项目不存在：${name}` });
+      try {
+        const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+        return sendJSON(res, 200, { ok: true, name, project: raw, warnings: [] });
+      } catch (err) {
+        return sendJSON(res, 500, { error: String((err && err.message) || err) });
+      }
+    }
+
+    if (p === '/api/project/save' && req.method === 'POST') {
+      const body = await readBody(req);
+      const name = sanitizeName(body.name || '未命名项目');
+      try {
+        const dir = path.join(dataDir, '..', 'projects');
+        fs.mkdirSync(dir, { recursive: true });
+        const file = path.join(dir, `${name}.geocat.json`);
+        fs.writeFileSync(file, JSON.stringify(body.project, null, 2), 'utf8');
+        return sendJSON(res, 200, { ok: true, name, file: `${name}.geocat.json` });
+      } catch (err) {
+        return sendJSON(res, 500, { error: String((err && err.message) || err) });
+      }
+    }
+
+    if (p === '/api/project/delete' && req.method === 'POST') {
+      const body = await readBody(req);
+      const name = sanitizeName(body.name || '');
+      try {
+        const file = path.join(dataDir, '..', 'projects', `${name}.geocat.json`);
+        if (fs.existsSync(file)) fs.rmSync(file);
+        return sendJSON(res, 200, { ok: true });
+      } catch (err) {
+        return sendJSON(res, 500, { error: String((err && err.message) || err) });
+      }
+    }
+
+    /* ---- 版本化 ---- */
+    if (p === '/api/versioning/status' && req.method === 'POST') {
+      const body = await readBody(req);
+      const ids = Array.isArray(body.ids) ? body.ids : [];
+      try {
+        const v = await import('./versioning.mjs');
+        const git = await v.detectGit();
+        const state = v.readState(dataDir);
+        const status = {};
+        for (const id of ids) {
+          const entry = state.sources[id] || {};
+          status[id] = {
+            versioned: entry.versioned === true,
+            canVersion: v.canVersion(dataDir, id, state.settings.maxCommitBytes),
+            dirty: entry.versioned ? await v.isDirty(dataDir, v.sourceRelPath(dataDir, id) || '') : false,
+          };
+        }
+        return sendJSON(res, 200, { git, maxCommitBytes: state.settings.maxCommitBytes, status });
+      } catch (err) {
+        return sendJSON(res, 500, { error: String((err && err.message) || err) });
+      }
+    }
+
+    if (p === '/api/versioning/toggle' && req.method === 'POST') {
+      const body = await readBody(req);
+      try {
+        const v = await import('./versioning.mjs');
+        const check = v.canVersion(dataDir, body.id);
+        if (body.versioned && !check.ok) return sendJSON(res, 400, { error: check.reason });
+        if (body.versioned) await v.ensureRepo(dataDir);
+        const entry = v.setVersioned(dataDir, body.id, body.versioned === true, { size: check.size });
+        return sendJSON(res, 200, { ok: true, entry });
+      } catch (err) {
+        return sendJSON(res, 500, { error: String((err && err.message) || err) });
+      }
+    }
+
+    if (p === '/api/versioning/log') {
+      const id = String(q.get('id') || '');
+      try {
+        const v = await import('./versioning.mjs');
+        const rel = v.sourceRelPath(dataDir, id);
+        if (!rel) return sendJSON(res, 400, { error: '该数据源不参与版本化' });
+        return sendJSON(res, 200, await v.log(dataDir, rel));
+      } catch (err) {
+        return sendJSON(res, 500, { error: String((err && err.message) || err) });
+      }
+    }
+
+    if (p === '/api/versioning/restore' && req.method === 'POST') {
+      const body = await readBody(req);
+      try {
+        const v = await import('./versioning.mjs');
+        const rel = v.sourceRelPath(dataDir, body.id);
+        if (!rel) return sendJSON(res, 400, { error: '该数据源不参与版本化' });
+        const res2 = await v.restore(dataDir, rel, body.hash);
+        if (res2.ok) cache.clear();
+        return sendJSON(res, 200, res2);
+      } catch (err) {
+        return sendJSON(res, 500, { error: String((err && err.message) || err) });
+      }
+    }
+
+    if (p === '/api/versioning/commit' && req.method === 'POST') {
+      const body = await readBody(req);
+      try {
+        const v = await import('./versioning.mjs');
+        const res2 = await v.commitSources(dataDir, body.ids || [], body.message || 'data: 变更');
+        return sendJSON(res, 200, res2);
+      } catch (err) {
+        return sendJSON(res, 500, { error: String((err && err.message) || err) });
+      }
+    }
+
+    /* ---- 交给 Agent ----
+     Host 侧收到请求后，通过 handoff 钩子把上下文交给 Agent。
+     未注册钩子时返回"待接入"状态，不报错。 */
+    if (p === '/api/handoff' && req.method === 'POST') {
+      const body = await readBody(req);
+      const layers = Array.isArray(body.layers) ? body.layers : [];
+      if (!layers.length) return sendJSON(res, 400, { error: '没有要交接的图层' });
+      if (typeof options.onHandoff !== 'function') {
+        return sendJSON(res, 200, {
+          ok: false,
+          pending: true,
+          message: `已准备 ${layers.length} 个图层的上下文（Agent 通道未接入）`,
+          payload: { layers, intent: body.intent || 'govern' },
+        });
+      }
+      try {
+        const result = await options.onHandoff({ layers, intent: body.intent || 'govern' });
+        return sendJSON(res, 200, { ok: true, message: result && result.message ? result.message : '已交给 DeepSeek', result });
+      } catch (err) {
+        // Agent 不可用时不报 500，退回 pending，让界面提示可复制
+        return sendJSON(res, 200, {
+          ok: false,
+          pending: true,
+          message: `已准备 ${layers.length} 个图层的上下文：${String((err && err.message) || err)}`,
+          payload: { layers, intent: body.intent || 'govern' },
+        });
+      }
+    }
+
     /* ---- QGIS Browser：磁盘浏览 ---- */
     if (p === '/api/browse') {
       const target = q.get('path') || '';
