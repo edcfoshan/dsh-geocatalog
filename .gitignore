@@ -17,7 +17,6 @@ data/_connections.json
 **/_connections.json
 
 # 测试与预览产物
-preview/*.png
 shots/
 *.log
 

@@ -3,6 +3,8 @@
  * 需要先启动服务：node server.mjs --port 8791 --no-open
  */
 
+import path from 'node:path';
+
 const BASE = process.argv[2] || 'http://127.0.0.1:8787';
 
 let pass = 0;
@@ -46,7 +48,7 @@ console.log('■ 根节点');
 
 console.log('\n■ 浏览数据目录');
 {
-  const dir = process.cwd() + '\\data';
+  const dir = path.join(process.cwd(), 'data');
   const { status, data } = await j(`${BASE}/api/browse?path=${encodeURIComponent(dir)}`);
   ok(status === 200, 'GET 数据目录返回 200');
   ok(Array.isArray(data.entries), 'entries 是数组');
@@ -63,23 +65,27 @@ console.log('\n■ 浏览数据目录');
 
 console.log('\n■ 文件展开为图层');
 {
-  const shpPath = process.cwd() + '\\data\\hydro_stations.shp';
+  const shpPath = path.join(process.cwd(), 'data', 'hydro_stations.shp');
   const { status, data } = await j(`${BASE}/api/file/layers?path=${encodeURIComponent(shpPath)}`);
   ok(status === 200, 'GET /api/file/layers 200');
   ok(Array.isArray(data.layers) && data.layers.length === 1, 'Shapefile 一个图层');
   ok(data.layers[0].id.startsWith('abs:'), 'id 使用 abs: 前缀', data.layers[0].id);
 }
 {
-  const gpkgPath = process.cwd() + '\\data\\urban_facilities.gpkg';
+  const gpkgPath = path.join(process.cwd(), 'data', 'urban_facilities.gpkg');
   const { status, data } = await j(`${BASE}/api/file/layers?path=${encodeURIComponent(gpkgPath)}`);
-  ok(status === 200, 'gpkg 展开 200');
-  ok(data.layers.length === 2, 'gpkg 两个图层', data.layers.map((l) => l.layer).join('+'));
-  ok(data.layers.every((l) => l.id.includes('::')), '图层 id 带 ::layer');
+  if (data && data.error && /node:sqlite/.test(data.error)) {
+    console.log(`  - 跳过（当前 Node ${process.versions.node} 无 node:sqlite）`);
+  } else {
+    ok(status === 200, 'gpkg 展开 200');
+    ok(data.layers.length === 2, 'gpkg 两个图层', data.layers.map((l) => l.layer).join('+'));
+    ok(data.layers.every((l) => l.id.includes('::')), '图层 id 带 ::layer');
+  }
 }
 
 console.log('\n■ 引用 vs 复制导入');
 {
-  const src = process.cwd() + '\\data\\wuhan_zones.shp';
+  const src = path.join(process.cwd(), 'data', 'wuhan_zones.shp');
   const ref = await j(`${BASE}/api/import`, { method: 'POST', body: { path: src, mode: 'reference' } });
   ok(ref.status === 200, '引用导入 200');
   ok(ref.data.mode === 'reference', 'mode=reference');
@@ -94,7 +100,7 @@ console.log('\n■ 引用 vs 复制导入');
 
 console.log('\n■ 绝对路径图层可读取');
 {
-  const id = `abs:${(process.cwd() + '\\data\\hydro_stations.shp').replace(/\\/g, '/')}`;
+  const id = `abs:${path.join(process.cwd(), 'data', 'hydro_stations.shp').replace(/\\/g, '/')}`;
   const { status, data } = await j(`${BASE}/api/dataset/${encodeURIComponent(id)}?geom=1`);
   ok(status === 200, 'GET /api/dataset/abs:… 200');
   ok(data.dataset && data.dataset.featureCount === 10, '读了 10 个要素', String(data.dataset && data.dataset.featureCount));

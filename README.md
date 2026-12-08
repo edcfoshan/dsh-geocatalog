@@ -1,5 +1,8 @@
 # GéoCatalog · 地理数据目录
 
+[![CI](https://github.com/edcfoshan/dsh-geocatalog/actions/workflows/ci.yml/badge.svg)](https://github.com/edcfoshan/dsh-geocatalog/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 QGIS 风格的地理数据「观看 + 治理」工作台，同时提供两种使用方式：
 
 - **DSH 侧栏插件** —— 装进 DeepSeek Harness，在左侧面板列表点「地理目录」直接打开，不用另开浏览器
@@ -7,8 +10,12 @@ QGIS 风格的地理数据「观看 + 治理」工作台，同时提供两种使
 
 零第三方运行时依赖（只用 `node:` 内置模块 + 本地内置 Leaflet），离线可用。
 
+![GeoCatalog 面板](preview/panel-light.png)
+
 > 术语见 [GLOSSARY.md](GLOSSARY.md)：**数据源** / **图层** / **项目** 三者严格区分。
 > 架构决策见 [docs/adr/](docs/adr/)：QGIS 化只做插件面板，独立版保持现状。
+
+**环境要求**：Node ≥ 22.5（GeoPackage 用到 `node:sqlite`）。低版本仍可用 GeoJSON / Shapefile / PostGIS。
 
 ---
 

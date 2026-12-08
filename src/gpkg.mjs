@@ -20,7 +20,24 @@
  */
 
 import fs from 'node:fs';
-import { DatabaseSync } from 'node:sqlite';
+
+/* node:sqlite 自 Node 22.5 起提供。低版本不要直接崩在模块加载阶段，
+   而是给出可读的错误，让其它数据源仍可用。 */
+let DatabaseSync = null;
+try {
+  ({ DatabaseSync } = await import('node:sqlite'));
+} catch {
+  DatabaseSync = null;
+}
+
+function requireSqlite() {
+  if (DatabaseSync) return DatabaseSync;
+  const v = process.versions.node;
+  throw new Error(
+    `GeoPackage 需要 node:sqlite（Node >= 22.5），当前 Node ${v}。` +
+      `请升级 Node，或改用 GeoJSON / Shapefile / PostGIS 数据源。`,
+  );
+}
 
 /* ============================== 常量 ============================== */
 
@@ -188,8 +205,9 @@ function openGpkg(gpkgPath) {
     throw new Error(`路径不是文件：${gpkgPath}`);
   }
   // 只读打开：不会写 wal / 改动原文件
+  const DB = requireSqlite();
   try {
-    return new DatabaseSync(gpkgPath, { readOnly: true });
+    return new DB(gpkgPath, { readOnly: true });
   } catch (err) {
     // 常见原因：不是 SQLite 文件、被其它进程独占，或残留 -wal 且目录不可写（无法建 -shm）
     throw new Error(`无法以只读方式打开 GeoPackage：${gpkgPath}（${err.message}）`);
