@@ -1,6 +1,5 @@
 # 依赖
 node_modules/
-pnpm-lock.yaml
 
 # 插件包的生成物（client.js 随仓库提交，因为它是 DSH 实际加载的入口；
 # src/ 与 vendor/ 由 npm run sync:plugin 从仓库根同步）

@@ -22,7 +22,13 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
-      # 示例数据 + 插件运行时都在同一 step 内准备，再起服务跑测试
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: 安装依赖（esbuild 用于构建面板）
+        run: pnpm install --frozen-lockfile=false
+
       - name: 准备数据并运行全部测试
         shell: pwsh
         run: |
@@ -36,6 +42,10 @@ jobs:
 
           Write-Host '::group::同步插件运行时'
           node scripts/sync-plugin.mjs
+          Write-Host '::endgroup::'
+
+          Write-Host '::group::构建面板'
+          node scripts/build.mjs
           Write-Host '::endgroup::'
 
           Write-Host '::group::启动服务'
@@ -64,6 +74,9 @@ jobs:
             'test-shapefile.mjs',
             'test-gpkg.mjs',
             'test-postgis.mjs',
+            'test-layertree.mjs',
+            'test-browsertree.mjs',
+            'test-project.mjs',
             'test-client.mjs',
             'test-browser-api.mjs'
           )
@@ -93,7 +106,10 @@ jobs:
       - name: 语法检查
         run: |
           set -e
-          for f in server.mjs src/*.mjs plugin/index.js plugin/config.mjs plugin/client.js; do
-            node --check "$f"
-            echo "ok $f"
+          for f in server.mjs src/*.mjs src/client/core/*.js plugin/index.js plugin/config.mjs plugin/src-ui/*.js plugin/src-ui/*.jsx; do
+            [ -e "$f" ] || continue
+            case "$f" in
+              *.jsx) echo "skip $f (jsx)";;
+              *) node --check "$f"; echo "ok $f";;
+            esac
           done
