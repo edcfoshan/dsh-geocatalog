@@ -42,3 +42,31 @@ for (const f of FILES) {
 }
 
 console.log(`\n已同步 ${copied} 个模块 → plugin/src/`);
+
+/* ---------------------------- 同步 vendor ---------------------------- */
+
+const VENDOR_SRC = path.join(ROOT, 'public', 'vendor');
+const VENDOR_DEST = path.join(ROOT, 'plugin', 'vendor');
+
+function copyDir(from, to) {
+  fs.mkdirSync(to, { recursive: true });
+  let n = 0;
+  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    const src = path.join(from, entry.name);
+    const dst = path.join(to, entry.name);
+    if (entry.isDirectory()) {
+      n += copyDir(src, dst);
+    } else {
+      fs.copyFileSync(src, dst);
+      n++;
+    }
+  }
+  return n;
+}
+
+if (fs.existsSync(VENDOR_SRC)) {
+  const n = copyDir(VENDOR_SRC, VENDOR_DEST);
+  console.log(`已同步 ${n} 个静态资源 → plugin/vendor/`);
+} else {
+  console.log('未找到 public/vendor，跳过静态资源同步');
+}
