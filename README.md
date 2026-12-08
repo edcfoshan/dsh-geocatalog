@@ -12,10 +12,22 @@ QGIS 风格的地理数据「观看 + 治理」工作台，同时提供两种使
 
 ![GeoCatalog 面板](preview/panel-light.png)
 
-> 术语见 [GLOSSARY.md](GLOSSARY.md)：**数据源** / **图层** / **项目** 三者严格区分。
-> 架构决策见 [docs/adr/](docs/adr/)：QGIS 化只做插件面板，独立版保持现状。
+> 术语见 [GLOSSARY.md](GLOSSARY.md)：**数据源** / **图层** / **项目** / **交给 Agent** / **版本** 严格区分。
+> 架构决策见 [docs/adr/](docs/adr/)：QGIS 化只做插件面板、逻辑等价而非像素等价、只读语义、项目落盘、esbuild 构建、浏览优先 + Agent 治理、Git 版本化。
+
+**定位**：浏览优先——把数据看清楚、把意图表达清楚；治理动作交给 DeepSeek 的 Agent 执行。数据每次修改可按数据源开关产生 Git 版本。
 
 **环境要求**：Node ≥ 22.5（GeoPackage 用到 `node:sqlite`）。低版本仍可用 GeoJSON / Shapefile / PostGIS。
+
+**开发**：
+
+```bat
+npm install          :: 只装 esbuild（构建插件面板用）
+npm run build        :: 从 plugin/src-ui/ 构建 plugin/client.js
+npm run build:watch  :: 监听重建
+npm run sync:plugin  :: 把 src/ 与 public/vendor 同步进插件包
+npm test             :: 11 个测试套件
+```
 
 ---
 
