@@ -1,0 +1,11 @@
+{
+  "title": "北京市空气质量监测站（示例）",
+  "source": "示例数据 · DEMO",
+  "owner": "环境数据组",
+  "updatedAt": "2024-11-30",
+  "classification": "公开",
+  "license": "CC-BY-4.0(示例)",
+  "crs": "EPSG:4326",
+  "idField": "station_id",
+  "tags": ["空气", "监测站"]
+}

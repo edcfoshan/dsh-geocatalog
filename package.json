@@ -1,0 +1,21 @@
+{
+  "name": "dsh-geocatalog",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ArcCatalog 风格的地理数据目录浏览器：观看 + 元数据治理 + 质量规则检查，支持文件 / Shapefile / GeoPackage / PostGIS",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:noopen": "node server.mjs --no-open",
+    "samples": "node scripts/make-samples.mjs && node scripts/make-extra-samples.mjs && node scripts/make-gpkg-sample.mjs",
+    "selftest": "node scripts/selftest.mjs",
+    "test": "node scripts/test-crs.mjs && node scripts/test-expression.mjs && node scripts/test-sources.mjs && node scripts/test-shapefile.mjs && node scripts/test-gpkg.mjs && node scripts/test-postgis.mjs && node scripts/test-client.mjs && node scripts/test-browser-api.mjs",
+    "uicheck": "node scripts/uicheck.mjs",
+    "preview": "node scripts/preview.mjs",
+    "sync:plugin": "node scripts/sync-plugin.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

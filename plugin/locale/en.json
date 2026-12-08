@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GeoCatalog",
+    "description": "Browse, preview and govern geospatial data inside Harness: file, Shapefile, GeoPackage and PostGIS layers, with a 22-rule quality audit, one-click repair and metadata editing.",
+    "detail": "docs/DETAIL.md"
+  }
+}

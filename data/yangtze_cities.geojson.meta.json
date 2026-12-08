@@ -1,0 +1,12 @@
+{
+  "title": "长江经济带及全国主要城市点位（示例）",
+  "source": "示例数据 · DEMO",
+  "owner": "数据治理组",
+  "updatedAt": "2024-11-20",
+  "classification": "内部",
+  "license": "示例用途",
+  "crs": "EPSG:4326",
+  "idField": "id",
+  "tags": ["城市", "人口", "GDP"],
+  "notes": "坐标与人口为演示用近似值，勿用于分析。"
+}

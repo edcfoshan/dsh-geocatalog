@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: test (node ${{ matrix.node }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '22', '24']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: 生成示例数据
+        run: |
+          node scripts/make-samples.mjs
+          node scripts/make-extra-samples.mjs
+          node scripts/make-gpkg-sample.mjs
+
+      - name: 同步插件运行时
+        run: node scripts/sync-plugin.mjs
+
+      - name: 启动服务
+        run: Start-Process node -ArgumentList 'server.mjs','--port','8787','--no-open' -NoNewWindow
+        shell: pwsh
+
+      - name: 等待服务就绪
+        run: |
+          for ($i = 0; $i -lt 40; $i++) {
+            try { $r = Invoke-WebRequest 'http://127.0.0.1:8787/api/health' -UseBasicParsing -TimeoutSec 2; if ($r.StatusCode -eq 200) { Write-Host 'ready'; exit 0 } } catch {}
+            Start-Sleep -Milliseconds 500
+          }
+          Write-Error '服务未在 20 秒内就绪'
+        shell: pwsh
+
+      - name: 单元测试
+        run: |
+          node scripts/test-crs.mjs
+          node scripts/test-expression.mjs
+          node scripts/test-sources.mjs
+          node scripts/test-shapefile.mjs
+          node scripts/test-gpkg.mjs
+          node scripts/test-postgis.mjs
+          node scripts/test-client.mjs
+          node scripts/test-browser-api.mjs
+
+  lint:
+    name: syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 语法检查
+        run: |
+          for f in server.mjs src/*.mjs plugin/index.js plugin/config.mjs; do
+            node --check "$f"
+          done
+          echo "全部通过"

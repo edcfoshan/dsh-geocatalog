@@ -1,0 +1,1022 @@
+{
+ "type": "FeatureCollection",
+ "name": "yangtze_cities",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C001",
+    "name": "上海",
+    "province": "上海",
+    "admin_code": "310000",
+    "pop_wan": 2489.4,
+    "gdp_yi": 44652.8,
+    "status": "直辖市",
+    "update_date": "2024-01-15",
+    "remark": "-",
+    "City Name": "Shanghai"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.4737,
+     31.2304
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C002",
+    "name": "北京",
+    "province": "北京",
+    "admin_code": "110000",
+    "pop_wan": 2189.3,
+    "gdp_yi": 40269.6,
+    "status": "省会",
+    "update_date": "2024/06/30",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.40740001234568,
+     39.90420009876543
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C003",
+    "name": "广州",
+    "province": "广东",
+    "admin_code": "440100",
+    "pop_wan": "1881.1万",
+    "gdp_yi": 28839,
+    "status": "计划单列市",
+    "update_date": "2024年3月1日",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.2644,
+     23.1291
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C004",
+    "name": "深圳",
+    "province": "广东",
+    "admin_code": "440300",
+    "pop_wan": 1756,
+    "gdp_yi": 30664.9,
+    "status": "地级市",
+    "update_date": "2024-11-20",
+    "remark": "",
+    "City Name": "Shenzhen"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.0579,
+     22.5431
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C005",
+    "name": "重庆",
+    "province": "重庆",
+    "admin_code": "500000",
+    "pop_wan": 3205.4,
+    "gdp_yi": "27894亿元",
+    "status": "直辖市",
+    "update_date": "2024.05.09",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.5516,
+     29.563
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C006",
+    "name": "成都",
+    "province": "四川",
+    "admin_code": "510100",
+    "pop_wan": 2119.2,
+    "gdp_yi": 19917,
+    "status": "省会",
+    "update_date": "2024-01-15",
+    "remark": "未知"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.0665,
+     30.5723
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C007",
+    "name": "  武汉  ",
+    "province": "湖北",
+    "admin_code": "420100",
+    "pop_wan": 1364.9,
+    "gdp_yi": 17716.8,
+    "status": "计划单列市",
+    "update_date": "2024/06/30",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3055,
+     30.5928
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C008",
+    "name": "杭州　",
+    "province": "浙江",
+    "admin_code": "330100",
+    "pop_wan": 1220.4,
+    "gdp_yi": 18109.4,
+    "status": "地级市",
+    "update_date": "2024年3月1日",
+    "remark": "-"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.1551,
+     30.2741
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C009",
+    "name": "南京",
+    "province": "江苏",
+    "admin_code": "320100",
+    "pop_wan": -9999,
+    "gdp_yi": 16355.3,
+    "status": "直辖市",
+    "update_date": "2024-11-20",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.7969,
+     32.0603
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C010",
+    "name": "苏州",
+    "province": "江苏",
+    "admin_code": "320500",
+    "pop_wan": 1284.8,
+    "gdp_yi": 22718.3,
+    "status": "直辖市 ",
+    "update_date": "2024.05.09",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.6195,
+     31.2994
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C003",
+    "name": "西安",
+    "province": "陕西",
+    "admin_code": "610100",
+    "pop_wan": 1316.3,
+    "gdp_yi": 10688.3,
+    "status": "计划单列市",
+    "update_date": "2024-01-15",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     108.9398,
+     34.3416
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C012",
+    "name": "长沙",
+    "province": "湖南",
+    "admin_code": "430100",
+    "pop_wan": 1004.8,
+    "gdp_yi": 13270.7,
+    "status": "省会城市",
+    "update_date": "2024/06/30",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.9388,
+     28.2282
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C013",
+    "name": "郑州",
+    "province": "河南",
+    "admin_code": "410100",
+    "pop_wan": 1274.2,
+    "gdp_yi": 12691,
+    "status": "直辖市",
+    "update_date": "2024年3月1日",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.6254,
+     34.7466
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C014",
+    "name": "青岛",
+    "province": "山东",
+    "admin_code": "370200",
+    "pop_wan": 1025.7,
+    "gdp_yi": 14136.5,
+    "status": "省会",
+    "update_date": "2024-11-20",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.3844,
+     36.0662
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C015",
+    "name": "沈阳",
+    "province": "辽宁",
+    "admin_code": "210100",
+    "pop_wan": 911.8,
+    "gdp_yi": 7249.7,
+    "status": "计划单列市",
+    "update_date": "2024.05.09",
+    "remark": "-"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     123.4294,
+     41.7964
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C016",
+    "name": "大连",
+    "province": "辽宁",
+    "admin_code": "210200",
+    "pop_wan": 745,
+    "gdp_yi": 7825.9,
+    "status": "地级市",
+    "update_date": "2024-01-15",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.6147,
+     38.914
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C017",
+    "name": "昆明",
+    "province": "云南",
+    "admin_code": "530100",
+    "pop_wan": 860,
+    "gdp_yi": 7222.5,
+    "status": "直辖市",
+    "update_date": "2024/06/30",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.8329,
+     24.8801
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C018",
+    "name": "合肥",
+    "province": "安徽",
+    "admin_code": "340100",
+    "pop_wan": 946.5,
+    "gdp_yi": 12013.1,
+    "status": "省会",
+    "update_date": "2024年3月1日",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.2827,
+     31.8206
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C019",
+    "name": "福州",
+    "province": "福建",
+    "admin_code": "350100",
+    "pop_wan": 842,
+    "gdp_yi": 11324.5,
+    "status": "计划单列市",
+    "update_date": "2024-11-20",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.2965,
+     26.0745
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C020",
+    "name": "厦门",
+    "province": "福建",
+    "admin_code": "350200",
+    "pop_wan": 528,
+    "gdp_yi": 7033.9,
+    "status": "地级市",
+    "update_date": "2024.05.09",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.0894,
+     24.4798
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C021",
+    "name": "济南",
+    "province": "山东",
+    "admin_code": "370100",
+    "pop_wan": 913,
+    "gdp_yi": 11432.2,
+    "status": "直辖市",
+    "update_date": "2024-01-15",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     117.1205,
+     36.651
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C022",
+    "name": "南昌",
+    "province": "江西",
+    "admin_code": "360100",
+    "pop_wan": 643,
+    "gdp_yi": 6650.5,
+    "status": "省会",
+    "update_date": "2024/06/30",
+    "remark": "-"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     115.8582,
+     28.6829
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C023",
+    "name": "贵阳",
+    "province": "贵州",
+    "admin_code": "520100",
+    "pop_wan": 610,
+    "gdp_yi": 4711,
+    "status": "计划单列市",
+    "update_date": "2024年3月1日",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.6302,
+     26.6477
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C024",
+    "name": "南宁",
+    "province": "广西",
+    "admin_code": "450100",
+    "pop_wan": 883,
+    "gdp_yi": 5120.5,
+    "status": "地级市",
+    "update_date": "2024-11-20",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     108.3665,
+     22.817
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C025",
+    "name": "哈尔滨",
+    "province": "黑龙江",
+    "admin_code": "230100",
+    "pop_wan": 988.5,
+    "gdp_yi": 5352,
+    "status": "直辖市",
+    "update_date": "2024.05.09",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     126.5349,
+     45.8038
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C026",
+    "name": "长春",
+    "province": "吉林",
+    "admin_code": "220100",
+    "pop_wan": 908.7,
+    "gdp_yi": 6638,
+    "status": "省会",
+    "update_date": "2024-01-15",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     125.3245,
+     43.8868
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C027",
+    "name": "石家庄",
+    "province": "河北",
+    "admin_code": "130100",
+    "pop_wan": 1122.4,
+    "gdp_yi": 6490.3,
+    "status": "计划单列市",
+    "update_date": "2024/06/30",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.5025,
+     38.0455
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C028",
+    "name": "太原",
+    "province": "山西",
+    "admin_code": "140100",
+    "pop_wan": 530.4,
+    "gdp_yi": 5121.6,
+    "status": "地级市",
+    "update_date": "2024年3月1日",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.5489,
+     37.8706
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C029",
+    "name": "兰州",
+    "province": "甘肃",
+    "admin_code": "620100",
+    "pop_wan": 435.9,
+    "gdp_yi": 3231.2,
+    "status": "直辖市",
+    "update_date": "2024-11-20",
+    "remark": "-"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     103.8343,
+     36.0611
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C030",
+    "name": "西宁",
+    "province": "青海",
+    "admin_code": "630100",
+    "pop_wan": 246.8,
+    "gdp_yi": 1548.8,
+    "status": "省会",
+    "update_date": "2024.05.09",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.7782,
+     36.6171
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C031",
+    "name": "银川",
+    "province": "宁夏",
+    "admin_code": "640100",
+    "pop_wan": 285.9,
+    "gdp_yi": 2262.8,
+    "status": "计划单列市",
+    "update_date": "2024-01-15",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     106.2782,
+     38.4664
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C032",
+    "name": "乌鲁木齐",
+    "province": "新疆",
+    "admin_code": "650100",
+    "pop_wan": 408,
+    "gdp_yi": 3897.1,
+    "status": "地级市",
+    "update_date": "2024/06/30",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     87.6177,
+     43.7928
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C033",
+    "name": "拉萨",
+    "province": "西藏",
+    "admin_code": "540100",
+    "pop_wan": 86.8,
+    "gdp_yi": 742,
+    "status": "直辖市",
+    "update_date": "2024年3月1日",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     91.1409,
+     29.6456
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C034",
+    "name": "呼和浩特",
+    "province": "内蒙古",
+    "admin_code": "150100",
+    "pop_wan": 349.6,
+    "gdp_yi": 3339.7,
+    "status": "省会",
+    "update_date": "2024-11-20",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.6708,
+     40.8183
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C035",
+    "name": "海口",
+    "province": "海南",
+    "admin_code": "460100",
+    "pop_wan": 287.3,
+    "gdp_yi": 2053,
+    "status": "计划单列市",
+    "update_date": "2024.05.09",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     110.1983,
+     20.0442
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C036",
+    "name": "宁波",
+    "province": "浙江",
+    "admin_code": "330200",
+    "pop_wan": 954.4,
+    "gdp_yi": 14594.9,
+    "status": "地级市",
+    "update_date": "2024-01-15",
+    "remark": "-"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.5497,
+     29.8683
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C037",
+    "name": "无锡",
+    "province": "江苏",
+    "admin_code": "320200",
+    "pop_wan": 746.2,
+    "gdp_yi": 14850.8,
+    "status": "直辖市",
+    "update_date": "2024/06/30",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.3017,
+     31.5747
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C038",
+    "name": "温州",
+    "province": "浙江",
+    "admin_code": "330300",
+    "pop_wan": 957.3,
+    "gdp_yi": 8029.8,
+    "status": "省会",
+    "update_date": "2024年3月1日",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.6994,
+     27.9944
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C039",
+    "name": "东莞",
+    "province": "广东",
+    "admin_code": "441900",
+    "pop_wan": 1046.7,
+    "gdp_yi": 10855.4,
+    "status": "计划单列市",
+    "update_date": "2024-11-20",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.7518,
+     23.0207
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C040",
+    "name": "佛山",
+    "province": "广东",
+    "admin_code": "440600",
+    "pop_wan": 949.9,
+    "gdp_yi": 12156.5,
+    "status": "地级市",
+    "update_date": "2024.05.09",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.122,
+     23.0288
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C041",
+    "name": "泉州",
+    "province": "福建",
+    "admin_code": "350500",
+    "pop_wan": 878.2,
+    "gdp_yi": 12102.9,
+    "status": "直辖市",
+    "update_date": "2024-01-15",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.6757,
+     24.8739
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C042",
+    "name": "烟台",
+    "province": "山东",
+    "admin_code": "370600",
+    "pop_wan": 710.2,
+    "gdp_yi": 8711.7,
+    "status": "省会",
+    "update_date": "2024/06/30",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.4479,
+     37.4638
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C001",
+    "name": "上海",
+    "province": "上海",
+    "admin_code": "310000",
+    "pop_wan": 2489.4,
+    "gdp_yi": 44652.8,
+    "status": "直辖市",
+    "update_date": "2024-01-15",
+    "remark": "-"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.4737,
+     31.2304
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C004",
+    "name": "深圳",
+    "province": "广东",
+    "admin_code": "440300",
+    "pop_wan": 1756,
+    "gdp_yi": 30664.9,
+    "status": "地级市",
+    "update_date": "2024-11-20",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.0579,
+     22.5431
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C007",
+    "name": "武汉",
+    "province": "湖北",
+    "admin_code": "420100",
+    "pop_wan": 1364.9,
+    "gdp_yi": 17716.8,
+    "status": "计划单列市",
+    "update_date": "2024/06/30",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     114.3055,
+     30.5928
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C901",
+    "name": "数据缺坐标",
+    "province": "未知",
+    "pop_wan": null,
+    "gdp_yi": null,
+    "status": "地级市",
+    "update_date": "2024-01-01",
+    "remark": "待补"
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C902",
+    "name": "解析失败",
+    "province": "未知",
+    "pop_wan": null,
+    "gdp_yi": null,
+    "status": "地级市",
+    "update_date": "2024-01-01",
+    "remark": "待补"
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C903",
+    "name": "坐标越界样例",
+    "province": "测试",
+    "admin_code": "000000",
+    "pop_wan": 10,
+    "gdp_yi": 100,
+    "status": "地级市",
+    "update_date": "2024-02-02",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     200.45,
+     31.2
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C904",
+    "name": "轴线颠倒样例",
+    "province": "测试",
+    "admin_code": "000001",
+    "pop_wan": 10,
+    "gdp_yi": 100,
+    "status": "地级市",
+    "update_date": "2024-02-02",
+    "remark": ""
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     31.2304,
+     121.4737
+    ]
+   }
+  }
+ ]
+}

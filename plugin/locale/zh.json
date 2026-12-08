@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "地理数据目录",
+    "description": "在 Harness 内浏览、预览与治理地理数据：文件、Shapefile、GeoPackage 与 PostGIS 图层，22 条质量规则检查、一键修复与元数据编辑。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

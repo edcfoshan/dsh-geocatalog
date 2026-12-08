@@ -1,0 +1,732 @@
+{
+ "type": "FeatureCollection",
+ "name": "air_quality_beijing",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ001",
+    "station_name": "监测站-01",
+    "city": "北京",
+    "pm25_ug_m3": 18,
+    "aqi": 30,
+    "level": "优",
+    "measured_at": "2024-11-01T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.2,
+     39.75
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ002",
+    "station_name": "监测站-02",
+    "city": "北京",
+    "pm25_ug_m3": 28.4,
+    "aqi": 41,
+    "level": "良",
+    "measured_at": "2024-11-02T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.32,
+     39.75
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ003",
+    "station_name": "监测站-03",
+    "city": "北京",
+    "pm25_ug_m3": 35.6,
+    "aqi": 52,
+    "level": "轻度污染",
+    "measured_at": "2024-11-03T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.44,
+     39.75
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ004",
+    "station_name": "监测站-04",
+    "city": "北京",
+    "pm25_ug_m3": 39.6,
+    "aqi": 63,
+    "level": "优",
+    "measured_at": "2024-11-04T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.56,
+     39.75
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ005",
+    "station_name": "监测站-05",
+    "city": "北京",
+    "pm25_ug_m3": 43,
+    "aqi": 74,
+    "level": "良",
+    "measured_at": "2024-11-05T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.68,
+     39.75
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ006",
+    "station_name": "监测站-06",
+    "city": "北京",
+    "pm25_ug_m3": 49.2,
+    "aqi": 85,
+    "level": "轻度污染",
+    "measured_at": "2024-11-06T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.8,
+     39.75
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ007",
+    "station_name": "监测站-07",
+    "city": "北京",
+    "pm25_ug_m3": 58.9,
+    "aqi": 96,
+    "level": "优",
+    "measured_at": "2024-11-07T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.2,
+     39.82
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ008",
+    "station_name": "监测站-08",
+    "city": "北京",
+    "pm25_ug_m3": 69.6,
+    "aqi": 107,
+    "level": "良",
+    "measured_at": "2024-11-08T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.32,
+     39.82
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ009",
+    "station_name": "监测站-09",
+    "city": "北京",
+    "pm25_ug_m3": 78,
+    "aqi": 118,
+    "level": "轻度污染",
+    "measured_at": "2024-11-09T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.44,
+     39.82
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ010",
+    "station_name": "监测站-10",
+    "city": "北京",
+    "pm25_ug_m3": 22.6,
+    "aqi": 129,
+    "level": "优",
+    "measured_at": "2024-11-10T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.56,
+     39.82
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ011",
+    "station_name": "监测站-11",
+    "city": "北京",
+    "pm25_ug_m3": 25.8,
+    "aqi": 140,
+    "level": "良",
+    "measured_at": "2024-11-11T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.68,
+     39.82
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ012",
+    "station_name": "监测站-12",
+    "city": "北京",
+    "pm25_ug_m3": 31,
+    "aqi": 31,
+    "level": "轻度污染",
+    "measured_at": "2024-11-12T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.8,
+     39.82
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ013",
+    "station_name": "监测站-13",
+    "city": "北京",
+    "pm25_ug_m3": 39.9,
+    "aqi": 42,
+    "level": "优",
+    "measured_at": "2024-11-13T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.2,
+     39.89
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ014",
+    "station_name": "监测站-14",
+    "city": "北京",
+    "pm25_ug_m3": 50.7,
+    "aqi": 53,
+    "level": "良",
+    "measured_at": "2024-11-14T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.32,
+     39.89
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ015",
+    "station_name": "监测站-15",
+    "city": "北京",
+    "pm25_ug_m3": 60,
+    "aqi": 64,
+    "level": "轻度污染",
+    "measured_at": "2024-11-15T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.44,
+     39.89
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ016",
+    "station_name": "监测站-16",
+    "city": "北京",
+    "pm25_ug_m3": 65.6,
+    "aqi": 75,
+    "level": "优",
+    "measured_at": "2024-11-16T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.56,
+     39.89
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ017",
+    "station_name": "监测站-17",
+    "city": "北京",
+    "pm25_ug_m3": 68.8,
+    "aqi": 86,
+    "level": "良",
+    "measured_at": "2024-11-17T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.68,
+     39.89
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ018",
+    "station_name": "监测站-18",
+    "city": "北京",
+    "pm25_ug_m3": 73.2,
+    "aqi": 97,
+    "level": "轻度污染",
+    "measured_at": "2024-11-18T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.8,
+     39.89
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ019",
+    "station_name": "监测站-19",
+    "city": "北京",
+    "pm25_ug_m3": 21,
+    "aqi": 108,
+    "level": "优",
+    "measured_at": "2024-11-19T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.2,
+     39.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ020",
+    "station_name": "监测站-20",
+    "city": "北京",
+    "pm25_ug_m3": 31.6,
+    "aqi": 119,
+    "level": "良",
+    "measured_at": "2024-11-20T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.32,
+     39.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ021",
+    "station_name": "监测站-21",
+    "city": "北京",
+    "pm25_ug_m3": 41.7,
+    "aqi": 130,
+    "level": "轻度污染",
+    "measured_at": "2024-11-21T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.44,
+     39.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ022",
+    "station_name": "监测站-22",
+    "city": "北京",
+    "pm25_ug_m3": 48.3,
+    "aqi": 141,
+    "level": "优",
+    "measured_at": "2024-11-22T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.56,
+     39.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ023",
+    "station_name": "监测站-23",
+    "city": "北京",
+    "pm25_ug_m3": 52,
+    "aqi": 32,
+    "level": "良",
+    "measured_at": "2024-11-23T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.68,
+     39.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ024",
+    "station_name": "监测站-24",
+    "city": "北京",
+    "pm25_ug_m3": 55.6,
+    "aqi": 43,
+    "level": "轻度污染",
+    "measured_at": "2024-11-24T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.8,
+     39.96
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ025",
+    "station_name": "监测站-25",
+    "city": "北京",
+    "pm25_ug_m3": 62.4,
+    "aqi": 54,
+    "level": "优",
+    "measured_at": "2024-11-25T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.2,
+     40.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ026",
+    "station_name": "监测站-26",
+    "city": "北京",
+    "pm25_ug_m3": 72.5,
+    "aqi": 65,
+    "level": "良",
+    "measured_at": "2024-11-26T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.32,
+     40.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ027",
+    "station_name": "监测站-27",
+    "city": "北京",
+    "pm25_ug_m3": 23.1,
+    "aqi": 76,
+    "level": "轻度污染",
+    "measured_at": "2024-11-27T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.44,
+     40.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ028",
+    "station_name": "监测站-28",
+    "city": "北京",
+    "pm25_ug_m3": 30.8,
+    "aqi": 87,
+    "level": "优",
+    "measured_at": "2024-11-28T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.56,
+     40.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ029",
+    "station_name": "监测站-29",
+    "city": "北京",
+    "pm25_ug_m3": 35.1,
+    "aqi": 98,
+    "level": "良",
+    "measured_at": "2024-11-01T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.68,
+     40.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ030",
+    "station_name": "监测站-30",
+    "city": "北京",
+    "pm25_ug_m3": 38.3,
+    "aqi": 109,
+    "level": "轻度污染",
+    "measured_at": "2024-11-02T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.8,
+     40.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ031",
+    "station_name": "监测站-31",
+    "city": "北京",
+    "pm25_ug_m3": 44,
+    "aqi": 120,
+    "level": "优",
+    "measured_at": "2024-11-03T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.2,
+     40.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ032",
+    "station_name": "监测站-32",
+    "city": "北京",
+    "pm25_ug_m3": 53.4,
+    "aqi": 131,
+    "level": "良",
+    "measured_at": "2024-11-04T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.32,
+     40.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ033",
+    "station_name": "监测站-33",
+    "city": "北京",
+    "pm25_ug_m3": 64.2,
+    "aqi": 142,
+    "level": "轻度污染",
+    "measured_at": "2024-11-05T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.44,
+     40.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ034",
+    "station_name": "监测站-34",
+    "city": "北京",
+    "pm25_ug_m3": 73,
+    "aqi": 33,
+    "level": "优",
+    "measured_at": "2024-11-06T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.56,
+     40.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ035",
+    "station_name": "监测站-35",
+    "city": "北京",
+    "pm25_ug_m3": 78.1,
+    "aqi": 44,
+    "level": "良",
+    "measured_at": "2024-11-07T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.68,
+     40.1
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "AQ036",
+    "station_name": "监测站-36",
+    "city": "北京",
+    "pm25_ug_m3": 21.3,
+    "aqi": 55,
+    "level": "轻度污染",
+    "measured_at": "2024-11-08T08:00:00Z",
+    "data_source": "示例空气质量平台"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.8,
+     40.1
+    ]
+   }
+  }
+ ]
+}

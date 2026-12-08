@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GéoCatalog · 地理数据目录</title>
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231f6fb2'/%3E%3Cpath d='M4 16h24M16 2c5 4 5 24 0 28M16 2c-5 4-5 24 0 28' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <!-- 图标精灵 -->
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-root" viewBox="0 0 20 20"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h4l1.6 2H16.5A1.5 1.5 0 0 1 18 7.5v8A1.5 1.5 0 0 1 16.5 17h-13A1.5 1.5 0 0 1 2 15.5z" fill="currentColor" opacity=".9"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 20 20"><path d="M2 6A1.6 1.6 0 0 1 3.6 4.4h3.6L9 6.2h7.4A1.6 1.6 0 0 1 18 7.8v7.6a1.6 1.6 0 0 1-1.6 1.6H3.6A1.6 1.6 0 0 1 2 15.4z" fill="#e0b34c"/><path d="M2 8h16v7.4a1.6 1.6 0 0 1-1.6 1.6H3.6A1.6 1.6 0 0 1 2 15.4z" fill="#f0c964"/></symbol>
+      <symbol id="i-gov" viewBox="0 0 20 20"><path d="M2 6A1.6 1.6 0 0 1 3.6 4.4h3.6L9 6.2h7.4A1.6 1.6 0 0 1 18 7.8v7.6a1.6 1.6 0 0 1-1.6 1.6H3.6A1.6 1.6 0 0 1 2 15.4z" fill="#5aa469"/></symbol>
+      <symbol id="i-report" viewBox="0 0 20 20"><path d="M5 2h7l4 4v12H5z" fill="#9fb0c0"/><path d="M12 2l4 4h-4z" fill="#c9d5df"/><path d="M7 9h7M7 12h7M7 15h4" stroke="#fff" stroke-width="1.2"/></symbol>
+      <symbol id="i-point" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.2" fill="#1f6fb2"/><circle cx="10" cy="10" r="7" fill="none" stroke="#1f6fb2" stroke-width="1.2" opacity=".45"/></symbol>
+      <symbol id="i-line" viewBox="0 0 20 20"><path d="M3 15L8 6l4 5 5-8" fill="none" stroke="#0e8c7f" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-poly" viewBox="0 0 20 20"><path d="M3 8l6-5 8 3-2 9-9 1z" fill="#c68b2e" opacity=".75" stroke="#a5701c" stroke-width="1"/></symbol>
+      <symbol id="i-table" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 8h15M8 8v8" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-meta" viewBox="0 0 20 20"><rect x="3" y="2.5" width="14" height="15" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 7h8M6 10h8M6 13h5" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 20 20"><path d="M10 2l6 2.4v5.2c0 3.8-2.6 6.9-6 8.4-3.4-1.5-6-4.6-6-8.4V4.4z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 10l2.2 2.2L13.4 8" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-1.8-4.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 2.5V6h-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 20 20"><path d="M12.6 3a4.6 4.6 0 0 0-3.9 6.9l-5.4 5.4 1.6 1.6 5.4-5.4A4.6 4.6 0 0 0 17 8.1l-2.6 2.6-2.1-2.1L15 6a4.6 4.6 0 0 0-2.4-3z" fill="currentColor"/></symbol>
+      <symbol id="i-export" viewBox="0 0 20 20"><path d="M10 2.5v9m0-9L6.5 6M10 2.5L13.5 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M3.5 12.5v3a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 20 20"><path d="M10 12V3m0 0L6.5 6.5M10 3l3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M3.5 12.5v3a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.6" cy="8.6" r="5.1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.4 12.4L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 20 20"><path d="M6 3.5l9 6.5-9 6.5z" fill="currentColor"/></symbol>
+      <symbol id="i-locate" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2" fill="currentColor"/><path d="M10 1v3M10 16v3M1 10h3M16 10h3" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-warn" viewBox="0 0 20 20"><path d="M10 2.5l8 14H2z" fill="#e0a800"/><path d="M10 7v4.5M10 14v.6" stroke="#3a2b00" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <header class="appbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="currentColor"/><path d="M4 16h24M16 2c5 4 5 24 0 28M16 2c-5 4-5 24 0 28" stroke="#fff" stroke-width="1.5" fill="none" opacity=".85"/></svg>
+        <div class="brand-text"><b>GéoCatalog</b><span>地理数据目录 · 观看与治理</span></div>
+      </div>
+      <div class="toolbar" role="toolbar">
+        <button class="tb" id="btn-refresh" title="重新扫描数据目录 (F5)"><svg><use href="#i-refresh"/></svg><span>刷新</span></button>
+        <div class="sep"></div>
+        <button class="tb" id="btn-audit" title="对当前数据集执行全部规则检查"><svg><use href="#i-shield"/></svg><span>检查</span></button>
+        <button class="tb" id="btn-autofix" title="对当前数据集执行所有可自动修复项"><svg><use href="#i-wrench"/></svg><span>自动修复</span></button>
+        <button class="tb" id="btn-report" title="生成治理报告 Markdown"><svg><use href="#i-report"/></svg><span>报告</span></button>
+        <div class="sep"></div>
+        <div class="dropdown">
+          <button class="tb" id="btn-batch"><svg><use href="#i-play"/></svg><span>批量</span><i class="caret"></i></button>
+          <div class="menu" id="menu-batch">
+            <button data-batch="audit">检查选中项</button>
+            <button data-batch="fix">自动修复选中项</button>
+            <button data-batch="report">生成选中项报告</button>
+            <button data-batch="meta">批量设置密级 / 责任人</button>
+          </div>
+        </div>
+        <button class="tb" id="btn-export"><svg><use href="#i-export"/></svg><span>导出</span></button>
+        <button class="tb" id="btn-upload"><svg><use href="#i-upload"/></svg><span>导入</span></button>
+      </div>
+      <div class="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="搜索数据集 / 字段 / 标签…" autocomplete="off" />
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="pane-head">
+          <span>目录树</span>
+          <span class="pane-sub" id="tree-count"></span>
+        </div>
+        <div class="tree" id="tree"></div>
+      </aside>
+
+      <div class="splitter" id="splitter-v" title="拖动调整宽度"></div>
+
+      <section class="content">
+        <div class="pane-head">
+          <span id="contents-title">内容列表</span>
+          <span class="pane-sub" id="contents-sub"></span>
+        </div>
+        <div class="cat-summary" id="cat-summary"></div>
+        <div class="table-wrap" id="contents-wrap">
+          <table class="grid" id="contents">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="check-all" title="全选" /></th>
+                <th data-sort="name" class="sortable">名称</th>
+                <th data-sort="type" class="sortable">类型</th>
+                <th data-sort="featureCount" class="sortable num">要素数</th>
+                <th data-sort="fieldCount" class="sortable num">字段</th>
+                <th data-sort="crs" class="sortable">坐标系</th>
+                <th data-sort="score" class="sortable num">质量</th>
+                <th data-sort="blockerCount" class="sortable num">阻断</th>
+                <th data-sort="size" class="sortable num">大小</th>
+                <th data-sort="mtime" class="sortable">更新时间</th>
+              </tr>
+            </thead>
+            <tbody id="contents-body"></tbody>
+          </table>
+          <div class="empty" id="contents-empty">该目录下没有可识别的地理数据文件</div>
+        </div>
+
+        <div class="splitter-h" id="splitter-h" title="拖动调整高度"></div>
+
+        <div class="detail">
+          <div class="tabs" id="tabs">
+            <button class="tab active" data-tab="map"><svg><use href="#i-locate"/></svg>地理预览</button>
+            <button class="tab" data-tab="table"><svg><use href="#i-table"/></svg>表格预览</button>
+            <button class="tab" data-tab="meta"><svg><use href="#i-meta"/></svg>元数据</button>
+            <button class="tab" data-tab="gov"><svg><use href="#i-shield"/></svg>治理报告<span class="badge minor hidden" id="tab-gov-badge">0</span></button>
+            <div class="tabs-right">
+              <span class="muted" id="detail-hint">选择左侧数据集查看</span>
+            </div>
+          </div>
+          <div class="tabpanes">
+            <div class="pane active" data-pane="map"><div id="map"></div><div class="map-overlay" id="map-overlay"></div></div>
+            <div class="pane" data-pane="table"><div class="attr-table-wrap" id="attr-table-wrap"></div></div>
+            <div class="pane scroll" data-pane="meta"><div id="meta-pane" class="pane-pad"></div></div>
+            <div class="pane scroll" data-pane="gov"><div id="gov-pane" class="pane-pad"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="splitter" id="splitter-r" title="拖动调整宽度"></div>
+
+      <aside class="inspector" id="inspector">
+        <div class="pane-head"><span>详情</span><span class="pane-sub" id="inspector-sub"></span></div>
+        <div class="inspector-body" id="inspector-body">
+          <div class="empty small">未选中数据集</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <span id="st-dir">—</span>
+      <span class="dot"></span>
+      <span id="st-count">0 个数据集</span>
+      <span class="dot"></span>
+      <span id="st-avg">平均质量 —</span>
+      <span class="dot"></span>
+      <span id="st-sel">未选中</span>
+      <span class="grow"></span>
+      <span id="st-msg" class="muted"></span>
+    </footer>
+
+    <div class="toasts" id="toasts"></div>
+    <div class="modal-root" id="modal-root"></div>
+
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

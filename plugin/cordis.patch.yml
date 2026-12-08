@@ -1,0 +1,9 @@
+- insert:
+    - id: dsh-geocatalog
+      name: dsh-geocatalog
+      inject: [webServer]
+      config:
+        # 留空 = $DSH_HOME/geocatalog/data；装好后在插件配置里填自己的数据目录
+        dataDir: ''
+        basePath: /geocatalog
+        postgis: []
